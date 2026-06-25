@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>控制页面 - Gate 行情流</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>控制页面</h1>
+        <p>新增标的/周期后，server 会建立新的 Gate WS 连接，并通过 server WS 推送给前端。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="/">返回看板</a>
+        <div id="status" class="status disconnected">连接中...</div>
+      </div>
+    </section>
+
+    <section class="card control-form">
+      <h2>新增行情流</h2>
+      <div class="form-grid">
+        <label>合约标的 <input id="contract" value="BTC_USDT" placeholder="BTC_USDT" /></label>
+        <label>周期 <input id="interval" value="15m" placeholder="1m / 5m / 15m" /></label>
+        <button id="add-stream">新增标的</button>
+      </div>
+      <p class="muted">例：合约 `BTC_USDT`，周期 `15m`，对应 stream_key 为 `BTC_USDT_15m`。</p>
+      <pre id="result" class="log-box"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>当前行情流</h2>
+      <table>
+        <thead><tr><th>Stream</th><th>Contract</th><th>Interval</th><th>Connected</th><th>Updates</th><th>Finals</th><th>Last Error</th></tr></thead>
+        <tbody id="streams-table"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/control.js"></script>
+</body>
+</html>

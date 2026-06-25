@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gate 多标的 K 线看板</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Gate 多标的 K 线看板</h1>
+        <p>Gate WS → aiohttp server → SQLite → JSON-RPC WS → Frontend</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="/control">控制页面</a>
+        <div id="status" class="status disconnected">连接中...</div>
+      </div>
+    </section>
+
+    <section class="toolbar card">
+      <label>当前标的</label>
+      <select id="stream-select"></select>
+      <button id="reload-btn">重新加载</button>
+    </section>
+
+    <section class="cards">
+      <article class="card price-card">
+        <div class="label">最新未落地价格</div>
+        <div id="latest-price" class="price">--</div>
+        <div id="latest-meta" class="muted">等待 Gate 推送</div>
+        <div id="latest-event" class="muted event-id">event_id: --</div>
+      </article>
+      <article class="card">
+        <div class="label">当前 K 线</div>
+        <div class="kv"><span>开</span><b id="o">--</b></div>
+        <div class="kv"><span>高</span><b id="h">--</b></div>
+        <div class="kv"><span>低</span><b id="l">--</b></div>
+        <div class="kv"><span>量</span><b id="v">--</b></div>
+      </article>
+      <article class="card">
+        <div class="label">服务状态</div>
+        <div class="kv"><span>Streams</span><b id="streams-count">0</b></div>
+        <div class="kv"><span>Updates</span><b id="updates">0</b></div>
+        <div class="kv"><span>Finals</span><b id="finals">0</b></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>近期已落地 K 线</h2>
+      <div class="chart-wrap"><canvas id="chart" width="1000" height="360"></canvas></div>
+      <table>
+        <thead>
+          <tr><th>时间</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>Finalized By</th><th>Event ID</th></tr>
+        </thead>
+        <tbody id="final-table"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
